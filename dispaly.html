@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Display & Dialog Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; line-height: 1.6; }
+    button { margin: 5px; padding: 8px 14px; cursor: pointer; }
+    #output-box {
+      margin-top: 15px;
+      padding: 15px;
+      border: 2px solid #333;
+      background-color: #f4f4f4;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Display Methods Practice</h2>
+
+  <!-- Buttons to trigger each function -->
+  <button onclick="useInnerHTML()">1. innerHTML</button>
+  <button onclick="useTextContent()">2. textContent</button>
+  <button onclick="useConsole()">3. console.log()</button>
+  <button onclick="useAlert()">4. alert()</button>
+  <button onclick="useConfirm()">5. confirm()</button>
+  <button onclick="usePrompt()">6. prompt()</button>
+  <button onclick="useDocWrite()">7. document.write() (Overwrites Page!)</button>
+
+  <!-- Area where innerHTML and textContent will display -->
+  <div id="output-box">Output will appear here...</div>
+
+  <script>
+    const outputBox = document.getElementById("output-box");
+
+    // 1. innerHTML (renders HTML tags)
+    function useInnerHTML() {
+      outputBox.innerHTML = "<b>Hello!</b> This was displayed using <i>innerHTML</i>.";
+    }
+
+    // 2. textContent (renders plain text only)
+    function useTextContent() {
+      outputBox.textContent = "<b>Hello!</b> Notice HTML tags show as plain text here.";
+    }
+
+    // 3. console.log() (prints in browser DevTools Console)
+    function useConsole() {
+      console.log("Hello from console.log()!", { status: "Practicing", count: 1 });
+      outputBox.textContent = "Check your browser Console (Press F12) to see the log!";
+    }
+
+    // 4. alert() (simple pop-up message)
+    function useAlert() {
+      alert("This is an alert() pop-up box!");
+    }
+
+    // 5. confirm() (Yes/No pop-up returning true or false)
+    function useConfirm() {
+      let choice = confirm("Do you like JavaScript so far?");
+      if (choice) {
+        outputBox.textContent = "You clicked OK (true)!";
+      } else {
+        outputBox.textContent = "You clicked Cancel (false).";
+      }
+    }
+
+    // 6. prompt() (Text input pop-up returning string or null)
+    function usePrompt() {
+      let name = prompt("Enter your name:", "Student");
+      if (name !== null && name.trim() !== "") {
+        outputBox.textContent = "Welcome, " + name + "!";
+      } else {
+        outputBox.textContent = "Prompt cancelled or left empty.";
+      }
+    }
+
+    // 7. document.write() (replaces the entire loaded webpage)
+    function useDocWrite() {
+      document.write("<h3>document.write() replaced the whole page! Refresh (F5) to go back.</h3>");
+    }
+  </script>
+
+</body>
+</html>

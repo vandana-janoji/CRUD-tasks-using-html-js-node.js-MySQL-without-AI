@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>People Desk | Account Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="People Desk home">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span>people<span class="brand-light">desk</span></span>
+        </a>
+        <span class="topbar-note"><span class="online-dot"></span> Your people, in one place</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">ACCOUNT DIRECTORY</p>
+          <h1>Make room for <span>good connections.</span></h1>
+          <p class="intro-copy">A simple, friendly space to create and manage your people.</p>
+        </section>
+
+        <section class="workspace" aria-label="Account management">
+          <section class="form-card" aria-labelledby="form-title">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow" id="form-eyebrow">GET STARTED</p>
+                <h2 id="form-title">Create an account</h2>
+              </div>
+              <span class="heading-icon" aria-hidden="true">✦</span>
+            </div>
+            <p class="card-copy" id="form-description">Add someone new to your directory.</p>
+
+            <form id="user-form" novalidate>
+              <div class="name-fields">
+                <label>
+                  <span>First name</span>
+                  <input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="80" placeholder="e.g. Jamie" required>
+                </label>
+                <label>
+                  <span>Last name</span>
+                  <input id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="80" placeholder="e.g. Rivera" required>
+                </label>
+              </div>
+              <label>
+                <span>Email address</span>
+                <input id="emailId" name="emailId" type="email" autocomplete="email" maxlength="254" placeholder="jamie@example.com" required>
+              </label>
+              <label>
+                <span>Password <small id="password-hint">· At least 8 characters</small></span>
+                <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Create a secure password">
+              </label>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+              <div class="form-actions">
+                <button class="button button-primary" id="submit-button" type="submit">Create account <span aria-hidden="true">→</span></button>
+                <button class="button button-quiet" id="cancel-edit" type="button" hidden>Cancel edit</button>
+              </div>
+            </form>
+            <p class="privacy-note"><span aria-hidden="true">🔒</span> Passwords are securely hashed and never shown.</p>
+          </section>
+
+          <section class="directory-card" aria-labelledby="directory-title">
+            <div class="directory-heading">
+              <div>
+                <p class="eyebrow">YOUR DIRECTORY</p>
+                <h2 id="directory-title">All accounts <span class="count-pill" id="user-count">0</span></h2>
+              </div>
+              <button class="refresh-button" id="refresh-button" type="button" aria-label="Refresh accounts" title="Refresh accounts">↻</button>
+            </div>
+            <p class="card-copy">Everyone you’ve added, right where you need them.</p>
+
+            <p class="notice" id="notice" role="status" aria-live="polite"></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th scope="col">NAME</th><th scope="col">EMAIL</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+                </thead>
+                <tbody id="user-list"></tbody>
+              </table>
+              <div class="empty-state" id="empty-state" hidden>
+                <span class="empty-icon" aria-hidden="true">✦</span>
+                <strong>Your directory is ready</strong>
+                <span>Create an account and it’ll show up here.</span>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+      <footer>Made for keeping good company <span aria-hidden="true">♡</span></footer>
+    </div>
+  </body>
+</html>
